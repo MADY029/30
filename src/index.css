@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* Warm Sunlit Gallery & Vivid Gouache Palette (Video-Inspired):
+   - Walls / Cream:     #FBF4E7 / #FDF8EE
+   - Butter Surfaces:   #F6E8CE
+   - Plum-Espresso Ink: #2A1D24
+   - Vivid Tangerine:   #E85A34
+   - Cobalt / Blush / Lemon accents on gallery artworks
+*/
+:root {
+  --wall: #FBF4E7;
+  --page: #FDF8EE;
+  --surface: #F6E8CE;
+  --sand: #F6E8CE;
+  --drawer: #FDF8EE;
+  --accent: #E85A34;
+  --accent-cobalt: #1E4DD8;
+  --accent-lemon: #FBE156;
+  --accent-blush: #F7AFC0;
+  --accent-soft: rgba(232, 90, 52, 0.10);
+  --chip-on: rgba(232, 90, 52, 0.13);
+  --mat: #FDF8EE;
+  --frame: #C89463;
+
+  --ink: #2A1D24;
+  --ink-60: rgba(42, 29, 36, 0.68);
+  --ink-35: rgba(42, 29, 36, 0.30);
+  --ink-15: rgba(42, 29, 36, 0.13);
+
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --w: calc(100vw / 1440);
+
+  --font-main: "Anton", Impact, sans-serif;
+}
+
+@media (max-width: 819px),
+  (orientation: portrait) and (max-width: 1100px),
+  (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --u: 1px;
+    --w: 1px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.025em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-main);
+  font-weight: 400;
+}
+
+.font-serif-ed {
+  font-family: var(--font-main);
+}
+
+.font-mono-ed {
+  font-family: var(--font-main);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes maskRise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes navFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes itemRise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(6 * var(--w)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mask-clip {
+  overflow: hidden;
+  display: block;
+}
+
+.anim-rise {
+  animation: maskRise 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.anim-nav {
+  animation: navFade 800ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.anim-item {
+  animation: itemRise 350ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.gallery-arrow-btn {
+  width: max(42px, calc(50 * var(--u)));
+  height: max(42px, calc(50 * var(--u)));
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: rgba(253, 248, 238, 0.55);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.gallery-arrow-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--wall);
+}
+
+.gallery-arrow-btn:active {
+  transform: scale(0.95);
+}
+
+.collection-card-img {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.collection-card:hover .collection-card-img {
+  transform: translateY(calc(-4 * var(--w)));
+}
+
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.ed-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ed-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ed-scroll::-webkit-scrollbar-thumb {
+  background: var(--ink-15);
+  border-radius: 99px;
+}
+
+.cut-fade {
+  position: relative;
+  max-height: 215px;
+  overflow: hidden;
+}
+
+.cut-fade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 125px;
+  background: linear-gradient(rgba(253, 248, 238, 0), var(--page) 92%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
